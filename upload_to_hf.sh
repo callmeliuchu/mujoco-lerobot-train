@@ -9,8 +9,8 @@ PRIVATE_FLAG="${HF_PRIVATE:-0}"
 CLI_BIN="${HF_CLI_BIN:-huggingface-cli}"
 
 if [[ -z "$REPO_ID" ]]; then
-  echo "usage: bash $SCRIPT_DIR/upload_to_hf.sh <repo_id>"
-  echo "example: bash $SCRIPT_DIR/upload_to_hf.sh lcccluck/mujoco-lerobot-train"
+  echo "usage: bash ./upload_to_hf.sh <repo_id>"
+  echo "example: bash ./upload_to_hf.sh lcccluck/mujoco-lerobot-train"
   exit 1
 fi
 

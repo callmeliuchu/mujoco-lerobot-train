@@ -5,36 +5,9 @@ import os
 import shlex
 import shutil
 import subprocess
-import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
-
-
-def ensure_lerobot_importable() -> None:
-    try:
-        import lerobot  # noqa: F401
-
-        return
-    except ModuleNotFoundError:
-        pass
-
-    candidates = [
-        Path.home() / "lerobot" / "src",
-        Path.home() / "codes" / "lerobot" / "src",
-    ]
-    if "LEROBOT_SRC" in os.environ:
-        candidates.insert(0, Path(os.environ["LEROBOT_SRC"]).expanduser())
-
-    for candidate in candidates:
-        if candidate.exists():
-            sys.path.insert(0, str(candidate))
-            return
-
-    raise ModuleNotFoundError("Could not import `lerobot`. Install it or set `LEROBOT_SRC`.")
-
-
-ensure_lerobot_importable()
 
 import mujoco
 import numpy as np
@@ -188,19 +161,7 @@ def load_config(config_path: str | Path | None = None) -> AppConfig:
 
 
 def lerobot_env() -> dict[str, str]:
-    env = os.environ.copy()
-    candidates = [
-        Path.home() / "lerobot" / "src",
-        Path.home() / "codes" / "lerobot" / "src",
-    ]
-    if "LEROBOT_SRC" in env:
-        candidates.insert(0, Path(env["LEROBOT_SRC"]).expanduser())
-    for candidate in candidates:
-        if candidate.exists():
-            current = env.get("PYTHONPATH")
-            env["PYTHONPATH"] = f"{candidate}:{current}" if current else str(candidate)
-            break
-    return env
+    return os.environ.copy()
 
 
 def maybe_reexec_with_mjpython(show_viewer: bool, env_key: str) -> None:
@@ -521,9 +482,7 @@ def run_subprocess(cmd: list[str]) -> None:
 
 def viz_dataset(cfg: AppConfig) -> None:
     cmd = [
-        sys.executable,
-        "-m",
-        "lerobot.scripts.lerobot_dataset_viz",
+        "lerobot-dataset-viz",
         "--repo-id",
         cfg.dataset.repo_id,
         "--root",

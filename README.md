@@ -59,7 +59,6 @@ See:
 - `collect_dataset.py`: collect a MuJoCo pick-place dataset in LeRobot format
 - `viz_dataset.py`: open `lerobot-dataset-viz` for the configured dataset
 - `train_policy.py`: Python entry that reads config and launches training
-- `train_policy.sh`: native shell entry that ends with a raw `lerobot-train`
 - `eval_policy.py`: closed-loop MuJoCo evaluation using the trained policy
 - `common.py`: shared minimal implementation
 - `config.json`: all parameters
@@ -69,7 +68,6 @@ See:
 - `collect_dataset.py`：采集 MuJoCo 抓取放置数据，并写成 LeRobot 标准格式
 - `viz_dataset.py`：调用 `lerobot-dataset-viz` 可视化当前数据集
 - `train_policy.py`：读取配置后启动训练
-- `train_policy.sh`：原生 shell 训练入口，最终直接执行 `lerobot-train`
 - `eval_policy.py`：在 MuJoCo 中闭环评估训练好的策略
 - `common.py`：公共最小实现
 - `config.json`：全部参数
@@ -80,50 +78,46 @@ Activate your environment first:
 
 ```bash
 conda activate lerobot
+cd /Users/liuchu/codes/robot/mujoco_lerobot_train
 ```
 
 ## 运行
 
-先激活环境：
+先激活环境并进入目录：
 
 ```bash
 conda activate lerobot
+cd /Users/liuchu/codes/robot/mujoco_lerobot_train
 ```
 
 Collect dataset:
 
 ```bash
-python /Users/liuchu/codes/robot/mujoco_lerobot_train/collect_dataset.py
+python collect_dataset.py
 ```
 
 Visualize dataset:
 
 ```bash
-python /Users/liuchu/codes/robot/mujoco_lerobot_train/viz_dataset.py
+python viz_dataset.py
 ```
 
 Train with the Python entry:
 
 ```bash
-python /Users/liuchu/codes/robot/mujoco_lerobot_train/train_policy.py
-```
-
-Train with the native shell entry:
-
-```bash
-bash /Users/liuchu/codes/robot/mujoco_lerobot_train/train_policy.sh
+python train_policy.py
 ```
 
 Closed-loop MuJoCo evaluation:
 
 ```bash
-python /Users/liuchu/codes/robot/mujoco_lerobot_train/eval_policy.py
+python eval_policy.py
 ```
 
 闭环 MuJoCo 评估：
 
 ```bash
-python /Users/liuchu/codes/robot/mujoco_lerobot_train/eval_policy.py
+python eval_policy.py
 ```
 
 ## Config
@@ -165,19 +159,19 @@ huggingface-cli login
 Then upload this folder:
 
 ```bash
-bash /Users/liuchu/codes/robot/mujoco_lerobot_train/upload_to_hf.sh <user_or_org>/<repo_name>
+bash ./upload_to_hf.sh <user_or_org>/<repo_name>
 ```
 
 Private repo:
 
 ```bash
-HF_PRIVATE=1 bash /Users/liuchu/codes/robot/mujoco_lerobot_train/upload_to_hf.sh <user_or_org>/<repo_name>
+HF_PRIVATE=1 bash ./upload_to_hf.sh <user_or_org>/<repo_name>
 ```
 
 Dataset repo instead of model repo:
 
 ```bash
-HF_REPO_TYPE=dataset bash /Users/liuchu/codes/robot/mujoco_lerobot_train/upload_to_hf.sh <user_or_org>/<repo_name>
+HF_REPO_TYPE=dataset bash ./upload_to_hf.sh <user_or_org>/<repo_name>
 ```
 
 Ignored during upload:
