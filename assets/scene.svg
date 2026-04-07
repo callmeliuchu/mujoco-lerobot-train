@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">MuJoCo pick place scene diagram</title>
+  <desc id="desc">Top-down camera, robot arm, cube, and goal marker layout used in the MuJoCo LeRobot minimal pipeline.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0ea5e9"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#bg)"/>
+
+  <text x="60" y="78" fill="#0f172a" font-size="34" font-family="Arial, Helvetica, sans-serif" font-weight="700">MuJoCo Pick-Place Scene</text>
+  <text x="60" y="112" fill="#475569" font-size="18" font-family="Arial, Helvetica, sans-serif">Top-view camera provides images for dataset collection and policy inference.</text>
+
+  <rect x="85" y="170" width="720" height="500" rx="30" fill="url(#table)" filter="url(#shadow)"/>
+  <rect x="125" y="210" width="640" height="420" rx="18" fill="#475569" opacity="0.16" stroke="#94a3b8" stroke-width="2" stroke-dasharray="8 10"/>
+
+  <circle cx="255" cy="470" r="54" fill="#94a3b8"/>
+  <circle cx="255" cy="470" r="34" fill="#1e293b"/>
+  <rect x="245" y="300" width="20" height="146" rx="10" fill="#f59e0b"/>
+  <rect x="262" y="322" width="160" height="18" rx="9" fill="#f59e0b" transform="rotate(-16 262 322)"/>
+  <rect x="400" y="290" width="138" height="16" rx="8" fill="#fbbf24" transform="rotate(28 400 290)"/>
+  <rect x="520" y="348" width="86" height="14" rx="7" fill="#f59e0b" transform="rotate(-38 520 348)"/>
+  <circle cx="440" cy="320" r="15" fill="#0f172a"/>
+  <circle cx="552" cy="360" r="12" fill="#0f172a"/>
+  <circle cx="610" cy="315" r="11" fill="#0f172a"/>
+  <rect x="626" y="288" width="38" height="18" rx="8" fill="#cbd5e1"/>
+  <rect x="650" y="276" width="9" height="28" rx="4" fill="#e2e8f0"/>
+  <rect x="650" y="306" width="9" height="28" rx="4" fill="#e2e8f0"/>
+  <circle cx="654" cy="338" r="5" fill="#22c55e"/>
+
+  <rect x="560" y="505" width="44" height="44" rx="6" fill="#ef4444" filter="url(#shadow)"/>
+  <rect x="670" y="430" width="66" height="66" rx="8" fill="#22c55e" opacity="0.35" stroke="#16a34a" stroke-width="3"/>
+
+  <circle cx="440" cy="125" r="34" fill="#0ea5e9" filter="url(#shadow)"/>
+  <rect x="430" y="155" width="20" height="42" rx="8" fill="#0ea5e9"/>
+  <line x1="440" y1="197" x2="440" y2="255" stroke="#0ea5e9" stroke-width="6" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+  <path d="M385 255 L495 255 L440 210 Z" fill="#38bdf8" opacity="0.25"/>
+
+  <line x1="654" y1="338" x2="582" y2="505" stroke="#f97316" stroke-width="5" stroke-dasharray="10 10" marker-end="url(#arrow)"/>
+  <line x1="582" y1="505" x2="703" y2="463" stroke="#22c55e" stroke-width="5" stroke-dasharray="10 10" marker-end="url(#arrow)"/>
+
+  <rect x="850" y="175" width="290" height="500" rx="28" fill="#ffffff" filter="url(#shadow)"/>
+  <text x="885" y="230" fill="#0f172a" font-size="28" font-family="Arial, Helvetica, sans-serif" font-weight="700">Legend</text>
+
+  <circle cx="905" cy="282" r="14" fill="#0ea5e9"/>
+  <text x="935" y="289" fill="#334155" font-size="20" font-family="Arial, Helvetica, sans-serif">Top camera</text>
+
+  <rect x="891" y="327" width="28" height="28" rx="4" fill="#ef4444"/>
+  <text x="935" y="347" fill="#334155" font-size="20" font-family="Arial, Helvetica, sans-serif">Cube</text>
+
+  <rect x="888" y="388" width="34" height="34" rx="5" fill="#22c55e" opacity="0.35" stroke="#16a34a" stroke-width="3"/>
+  <text x="935" y="410" fill="#334155" font-size="20" font-family="Arial, Helvetica, sans-serif">Goal marker</text>
+
+  <rect x="889" y="456" width="74" height="12" rx="6" fill="#f59e0b"/>
+  <text x="980" y="464" fill="#334155" font-size="20" font-family="Arial, Helvetica, sans-serif">Arm links</text>
+
+  <line x1="891" y1="525" x2="951" y2="525" stroke="#f97316" stroke-width="5" stroke-dasharray="10 10" marker-end="url(#arrow)"/>
+  <text x="980" y="532" fill="#334155" font-size="20" font-family="Arial, Helvetica, sans-serif">Reach / grasp path</text>
+
+  <line x1="891" y1="585" x2="951" y2="585" stroke="#22c55e" stroke-width="5" stroke-dasharray="10 10" marker-end="url(#arrow)"/>
+  <text x="980" y="592" fill="#334155" font-size="20" font-family="Arial, Helvetica, sans-serif">Place path</text>
+
+  <text x="885" y="645" fill="#64748b" font-size="17" font-family="Arial, Helvetica, sans-serif">The policy sees the current rendered image</text>
+  <text x="885" y="672" fill="#64748b" font-size="17" font-family="Arial, Helvetica, sans-serif">and current robot state, then outputs the action.</text>
+</svg>
