@@ -78,7 +78,7 @@ Activate your environment first:
 
 ```bash
 conda activate lerobot
-cd /Users/liuchu/codes/robot/mujoco_lerobot_train
+cd mujoco_lerobot_train
 ```
 
 ## 运行
@@ -87,7 +87,7 @@ cd /Users/liuchu/codes/robot/mujoco_lerobot_train
 
 ```bash
 conda activate lerobot
-cd /Users/liuchu/codes/robot/mujoco_lerobot_train
+cd mujoco_lerobot_train
 ```
 
 Collect dataset:
@@ -185,8 +185,3 @@ Ignored during upload:
 - `outputs/`
 - `__pycache__/`
 - `*.pyc`
-
-```bash
-/Users/liuchu/miniconda3/bin/conda run -n lerobot \
-  python /Users/liuchu/codes/robot/mujoco_lerobot_train/eval_policy.py
-```
